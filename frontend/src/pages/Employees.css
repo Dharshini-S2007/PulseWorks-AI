@@ -1,0 +1,145 @@
+.employees-page {
+  padding: 35px;
+  min-height: 100vh;
+  background: #f8f7fc;
+  color: #29243b;
+}
+
+.employees-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.employees-header h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.employees-header p {
+  color: #858094;
+}
+
+.add-employee-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #7955c7;
+  color: white;
+  cursor: pointer;
+}
+
+.employee-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  width: fit-content;
+  min-width: 200px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 15px rgba(40, 30, 70, 0.05);
+}
+
+.employee-summary h2 {
+  font-size: 25px;
+}
+
+.employee-summary p {
+  color: #858094;
+  font-size: 14px;
+}
+
+.employee-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 12px 15px;
+  border: 1px solid #e8e4f0;
+  border-radius: 10px;
+  max-width: 400px;
+  margin-bottom: 22px;
+}
+
+.employee-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+.employee-list {
+  display: grid;
+  gap: 15px;
+}
+
+.employee-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  border-radius: 13px;
+  box-shadow: 0 3px 15px rgba(40, 30, 70, 0.04);
+}
+
+.employee-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eee7fb;
+  color: #7955c7;
+  font-weight: bold;
+  font-size: 19px;
+}
+
+.employee-details {
+  flex: 1;
+}
+
+.employee-details h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.employee-details p {
+  font-size: 13px;
+  color: #858094;
+}
+
+.employee-role {
+  background: #f0eafa;
+  color: #7955c7;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.no-employees {
+  color: #858094;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  .employees-page {
+    padding: 20px;
+  }
+
+  .employees-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .employee-card {
+    flex-wrap: wrap;
+  }
+}
