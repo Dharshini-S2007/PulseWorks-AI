@@ -85,7 +85,7 @@ const getActivities = async (req, res) => {
       .populate("targetTeam", "name")
       .populate("targetProject", "name")
       .populate("targetTask", "title")
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .limit(20);
 
     logger.info("Activities fetched successfully", {
@@ -132,7 +132,7 @@ const getNotifications = async (req, res) => {
       .populate("targetTeam", "name")
       .populate("targetProject", "name")
       .populate("targetTask", "title")
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .limit(50);
 
     // Calculate unread notifications

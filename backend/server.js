@@ -8,14 +8,23 @@ const app = require("./app");
 const connectDB = require("./config/db");
 const socketAuth = require("./middleware/socketAuth");
 
-// Create HTTP server
 const server = http.createServer(app);
 
-// Configure Socket.IO
+const allowedOrigin =
+  process.env.FRONTEND_URL ||
+  (process.env.NODE_ENV !== "production"
+    ? "http://localhost:5173"
+    : null);
+
+if (!allowedOrigin) {
+  throw new Error("FRONTEND_URL must be configured in production.");
+}
+
+// Socket.IO configuration
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    origin: allowedOrigin,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true
   }
 });
@@ -41,13 +50,21 @@ io.on("connection", (socket) => {
   });
 });
 
-// Connect MongoDB
-connectDB();
-
-// Start server
+// Connect MongoDB and start server
 const PORT = process.env.PORT || 5000;
 
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log("Socket.IO is ready!");
-});
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    server.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+      console.log("Socket.IO is ready!");
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

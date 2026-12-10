@@ -12,11 +12,16 @@ const generateToken = (id) => {
   );
 };
 
-// Cookie settings
+// ==========================================
+// COOKIE SETTINGS
+// ==========================================
+
+const isProduction = process.env.NODE_ENV === "production";
+
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
   maxAge: 7 * 24 * 60 * 60 * 1000,
   path: "/"
 };
@@ -88,7 +93,7 @@ const loginUser = async (req, res) => {
 
     const token = generateToken(user._id);
 
-    // Store JWT in an HttpOnly cookie
+    // Store JWT in a secure HttpOnly cookie
     res.cookie("pulseworks_token", token, cookieOptions);
 
     logger.info("User login successful", {
@@ -123,13 +128,17 @@ const loginUser = async (req, res) => {
   }
 };
 
-// Logout
+// ==========================================
+// LOGOUT
+// ==========================================
+
 const logoutUser = (req, res) => {
   try {
+    // Clear cookie using the same security settings
     res.clearCookie("pulseworks_token", {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
       path: "/"
     });
 
@@ -156,7 +165,10 @@ const logoutUser = (req, res) => {
   }
 };
 
-// Get logged-in user profile
+// ==========================================
+// GET LOGGED-IN USER PROFILE
+// ==========================================
+
 const getProfile = async (req, res) => {
   try {
     return res.status(200).json({
@@ -176,6 +188,10 @@ const getProfile = async (req, res) => {
     });
   }
 };
+
+// ==========================================
+// EXPORT CONTROLLERS
+// ==========================================
 
 module.exports = {
   loginUser,
