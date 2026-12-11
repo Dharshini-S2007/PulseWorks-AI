@@ -10,17 +10,49 @@ const socketAuth = require("./middleware/socketAuth");
 
 const server = http.createServer(app);
 
-const allowedOrigin =
-  process.env.FRONTEND_URL ||
-  (process.env.NODE_ENV !== "production"
-    ? "http://localhost:5173"
-    : null);
+// ==========================================
+// CORS CONFIGURATION
+// ==========================================
 
-if (!allowedOrigin) {
+const productionOrigin = process.env.FRONTEND_URL;
+
+const allowedOrigin = (origin, callback) => {
+  if (!origin) {
+    return callback(null, true);
+  }
+
+  // Allow configured production frontend
+  if (origin === productionOrigin) {
+    return callback(null, true);
+  }
+
+  // Allow preview deployments belonging to this Vercel project
+  const vercelPreviewPattern =
+    /^https:\/\/[a-z0-9-]+-pulse-works-ai\.vercel\.app$/i;
+
+  if (vercelPreviewPattern.test(origin)) {
+    return callback(null, true);
+  }
+
+  // Allow localhost during development
+  if (
+    process.env.NODE_ENV !== "production" &&
+    origin === "http://localhost:5173"
+  ) {
+    return callback(null, true);
+  }
+
+  return callback(new Error("Not allowed by CORS"));
+};
+
+if (!productionOrigin && process.env.NODE_ENV === "production") {
   throw new Error("FRONTEND_URL must be configured in production.");
 }
 
-// Socket.IO configuration
+// ==========================================
+// SOCKET.IO CONFIGURATION
+// ==========================================
+
 const io = new Server(server, {
   cors: {
     origin: allowedOrigin,
@@ -35,7 +67,10 @@ app.set("io", io);
 // Authenticate Socket.IO connections
 io.use(socketAuth);
 
-// Socket connection
+// ==========================================
+// SOCKET CONNECTION
+// ==========================================
+
 io.on("connection", (socket) => {
   console.log(
     `Socket connected: ${socket.id} | User: ${socket.user.name}`
@@ -50,7 +85,10 @@ io.on("connection", (socket) => {
   });
 });
 
-// Connect MongoDB and start server
+// ==========================================
+// CONNECT MONGODB AND START SERVER
+// ==========================================
+
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
