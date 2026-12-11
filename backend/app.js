@@ -12,27 +12,41 @@ app.set("trust proxy", 1);
 // CORS CONFIGURATION
 // ==========================================
 
-const allowedOrigin =
-  process.env.FRONTEND_URL ||
-  (process.env.NODE_ENV !== "production"
-    ? "http://localhost:5173"
-    : null);
+const productionOrigin = process.env.FRONTEND_URL;
+
+const allowedOrigin = (origin, callback) => {
+  // Allow requests without an Origin header
+  if (!origin) {
+    return callback(null, true);
+  }
+
+  // Allow the configured production frontend
+  if (origin === productionOrigin) {
+    return callback(null, true);
+  }
+
+  // Allow Vercel preview deployments for this project only
+  const vercelPreviewPattern =
+    /^https:\/\/[a-z0-9-]+-pulse-works-ai\.vercel\.app$/i;
+
+  if (vercelPreviewPattern.test(origin)) {
+    return callback(null, true);
+  }
+
+  // Allow localhost during development
+  if (
+    process.env.NODE_ENV !== "production" &&
+    origin === "http://localhost:5173"
+  ) {
+    return callback(null, true);
+  }
+
+  return callback(new Error("Not allowed by CORS"));
+};
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      // Allow requests without an Origin header
-      // such as server-to-server and health checks.
-      if (!origin) {
-        return callback(null, true);
-      }
-
-      if (origin === allowedOrigin) {
-        return callback(null, true);
-      }
-
-      return callback(new Error("Not allowed by CORS"));
-    },
+    origin: allowedOrigin,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
