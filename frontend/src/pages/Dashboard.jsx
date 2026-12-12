@@ -21,6 +21,8 @@ import {
   Trash2,
   ClipboardList,
   Sparkles,
+  FileText,
+  MessageSquareText,
 } from "lucide-react";
 
 import API from "../api/axios";
@@ -339,6 +341,24 @@ function Dashboard() {
             <Sparkles size={19} />
             <span>AI Assistant</span>
           </button>
+
+          {/* DOCUMENT MANAGEMENT */}
+          <button
+            className="sidebar-link"
+            onClick={() => navigate("/documents")}
+          >
+            <FileText size={19} />
+            <span>Documents</span>
+          </button>
+
+          {/* RAG DOCUMENT Q&A */}
+          <button
+            className="sidebar-link"
+            onClick={() => navigate("/document-qa")}
+          >
+            <MessageSquareText size={19} />
+            <span>RAG Q&A</span>
+          </button>
         </nav>
 
         <div className="sidebar-section-label settings-label">
@@ -455,6 +475,66 @@ function Dashboard() {
                 Create New Task
               </button>
             )}
+          </section>
+
+          {/* AI KNOWLEDGE HUB */}
+          <section className="knowledge-hub">
+            <div className="knowledge-hub-heading">
+              <div>
+                <span className="welcome-label">
+                  AI POWERED WORKSPACE
+                </span>
+
+                <h2>AI Knowledge Hub</h2>
+
+                <p>
+                  Upload team documents and get intelligent
+                  answers from your knowledge base.
+                </p>
+              </div>
+
+              <div className="knowledge-hub-icon">
+                <Sparkles size={25} />
+              </div>
+            </div>
+
+            <div className="knowledge-hub-actions">
+              <button
+                className="knowledge-hub-card"
+                onClick={() => navigate("/documents")}
+              >
+                <div className="knowledge-card-icon">
+                  <FileText size={22} />
+                </div>
+
+                <div>
+                  <h3>Document Management</h3>
+                  <p>
+                    Upload and manage your team's PDF documents.
+                  </p>
+                </div>
+
+                <span>Explore →</span>
+              </button>
+
+              <button
+                className="knowledge-hub-card"
+                onClick={() => navigate("/document-qa")}
+              >
+                <div className="knowledge-card-icon">
+                  <MessageSquareText size={22} />
+                </div>
+
+                <div>
+                  <h3>Ask Your Documents</h3>
+                  <p>
+                    Ask questions and get AI-powered answers using RAG.
+                  </p>
+                </div>
+
+                <span>Ask now →</span>
+              </button>
+            </div>
           </section>
 
           {/* STATISTICS */}

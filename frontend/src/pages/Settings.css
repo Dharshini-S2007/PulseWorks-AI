@@ -1,56 +1,92 @@
+/* =========================================
+   SETTINGS PAGE
+========================================= */
+
 .settings-page {
+  width: 100%;
+  max-width: 1500px;
   min-height: 100vh;
-  padding: 35px;
+  margin: 0 auto;
+  padding: 34px 38px;
+  box-sizing: border-box;
   background: #f8f7fc;
   color: #29243b;
-  font-family: "Inter", sans-serif;
+  font-family: inherit;
 }
+
+/* =========================================
+   HEADER
+========================================= */
 
 .settings-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 28px;
-  gap: 15px;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 .settings-header h1 {
-  font-size: 28px;
-  margin-bottom: 7px;
+  margin: 0 0 8px;
+  color: #29243b;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
 }
 
 .settings-header p {
+  margin: 0;
   color: #858094;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .settings-header-badge {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 15px;
-  background: #eee8f8;
-  color: #7955c7;
+  justify-content: center;
+  gap: 9px;
+  min-height: 39px;
+  padding: 0 15px;
+  border: 1px solid #e9e2ff;
   border-radius: 9px;
+  background: #f1edff;
+  color: #725bd4;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 650;
+  white-space: nowrap;
 }
 
+/* =========================================
+   SETTINGS CARDS
+========================================= */
+
 .settings-card {
-  background: white;
-  padding: 25px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 27px 29px;
   margin-bottom: 20px;
+  background: #ffffff;
+  border: 1px solid #efedf5;
   border-radius: 14px;
-  border: 1px solid #f0edf5;
-  box-shadow: 0 3px 15px rgba(40, 30, 70, 0.04);
+  box-shadow: 0 4px 17px rgba(40, 30, 80, 0.04);
+  transition: box-shadow 0.2s ease;
 }
+
+.settings-card:hover {
+  box-shadow: 0 6px 22px rgba(40, 30, 80, 0.055);
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
 
 .settings-section-heading {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 22px;
-  color: #7955c7;
+  gap: 13px;
+  margin-bottom: 25px;
+  color: #725bd4;
 }
 
 .settings-section-heading > svg {
@@ -59,22 +95,28 @@
 }
 
 .settings-section-heading h2 {
-  color: #29243b;
-  font-size: 17px;
-  margin-bottom: 5px;
+  margin: 0 0 6px;
+  color: #302a40;
+  font-size: 16px;
+  font-weight: 750;
 }
 
 .settings-section-heading p {
+  margin: 0;
   color: #9993a5;
   font-size: 12px;
-  margin: 0;
+  line-height: 1.6;
 }
+
+/* =========================================
+   FORMS
+========================================= */
 
 .settings-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 22px;
+  gap: 22px;
+  margin-bottom: 23px;
 }
 
 .settings-form label,
@@ -82,29 +124,37 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
-  font-size: 13px;
-  font-weight: 600;
   color: #51485e;
+  font-size: 12px;
+  font-weight: 650;
 }
 
 .settings-form input,
 .settings-form select,
 .settings-label select {
-  box-sizing: border-box;
   width: 100%;
-  padding: 12px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 13px;
   border: 1px solid #e8e4f0;
   border-radius: 9px;
   outline: none;
-  font-size: 13px;
-  background: white;
-  color: #29243b;
+  background: #ffffff;
+  color: #373248;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-form input::placeholder {
+  color: #aaa5b4;
 }
 
 .settings-form input:focus,
 .settings-form select:focus,
 .settings-label select:focus {
-  border-color: #7955c7;
+  border-color: #8065d8;
+  box-shadow: 0 0 0 3px rgba(128, 101, 216, 0.10);
 }
 
 .settings-form input:disabled {
@@ -113,32 +163,50 @@
   cursor: not-allowed;
 }
 
+/* =========================================
+   BUTTONS
+========================================= */
+
 .settings-save-btn,
 .settings-logout-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 11px 17px;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 18px;
   border: none;
   border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
   cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  transition: 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .settings-save-btn {
-  color: white;
-  background: #7955c7;
+  background: #725bd4;
+  color: #ffffff;
 }
 
 .settings-save-btn:hover {
-  background: #6742b5;
+  background: #5e48bd;
   transform: translateY(-1px);
 }
 
-/* Notification options */
+.settings-logout-btn {
+  background: #fff0f0;
+  color: #c44949;
+}
+
+.settings-logout-btn:hover {
+  background: #fde0e0;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   NOTIFICATION OPTIONS
+========================================= */
 
 .settings-options {
   display: flex;
@@ -149,37 +217,41 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 15px 0;
-  border-bottom: 1px solid #f1eef5;
-  font-size: 13px;
+  gap: 20px;
+  min-height: 65px;
+  padding: 12px 3px;
+  border-bottom: 1px solid #f0eef5;
+  cursor: pointer;
 }
 
 .settings-toggle-row:last-child {
   border-bottom: none;
 }
 
-.settings-toggle-row div {
+.settings-toggle-row > div {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .settings-toggle-row strong {
   color: #40364c;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .settings-toggle-row small {
   color: #9993a5;
   font-size: 11px;
   font-weight: 400;
+  line-height: 1.5;
 }
 
 .settings-toggle-row input {
   width: 18px;
   height: 18px;
-  accent-color: #7955c7;
+  margin: 0;
+  accent-color: #725bd4;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -189,61 +261,74 @@
   opacity: 0.4;
 }
 
-/* Appearance */
+/* =========================================
+   APPEARANCE
+========================================= */
 
 .settings-label {
-  max-width: 350px;
+  max-width: 380px;
 }
 
-/* Security */
+/* =========================================
+   SECURITY
+========================================= */
 
 .settings-security-box {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 17px;
-  border: 1px solid #eee9f4;
+  gap: 16px;
+  padding: 19px;
+  border: 1px solid #eee9f5;
   border-radius: 11px;
   background: #fcfbfe;
 }
 
 .settings-security-icon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border-radius: 10px;
-  background: #eee8f8;
-  color: #7955c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #f1edff;
+  color: #725bd4;
 }
 
 .settings-security-content {
   flex: 1;
+  min-width: 0;
 }
 
 .settings-security-content strong {
   color: #40364c;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .settings-security-content p {
-  margin-top: 5px;
+  margin: 6px 0 0;
   color: #9993a5;
   font-size: 11px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .settings-coming-soon {
-  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 11px;
   border-radius: 20px;
-  background: #f1edf8;
-  color: #7955c7;
+  background: #f1edff;
+  color: #725bd4;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-/* Application Information */
+/* =========================================
+   APPLICATION INFORMATION
+========================================= */
 
 .settings-info-grid {
   display: grid;
@@ -254,11 +339,14 @@
 .settings-info-item {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 9px;
-  padding: 16px;
+  min-height: 75px;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid #efedf5;
   border-radius: 10px;
   background: #faf9fc;
-  border: 1px solid #f0edf5;
 }
 
 .settings-info-item span {
@@ -268,67 +356,120 @@
 
 .settings-info-item strong {
   color: #40364c;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .settings-online {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: #279b69 !important;
 }
 
-/* Account */
+/* =========================================
+   ACCOUNT
+========================================= */
 
-.settings-logout-btn {
-  color: #c44949;
-  background: #fdeaea;
-}
-
-.settings-logout-btn:hover {
-  background: #fbdada;
+.settings-account-card {
+  margin-bottom: 0;
 }
 
 .settings-footer {
-  text-align: center;
+  padding: 25px 0 12px;
   color: #a49eae;
   font-size: 11px;
-  padding: 10px 0 20px;
+  text-align: center;
 }
 
-/* Responsive */
+/* =========================================
+   TABLET
+========================================= */
 
-@media (max-width: 700px) {
+@media (max-width: 1000px) {
   .settings-page {
-    padding: 20px;
+    padding: 28px 24px;
+  }
+
+  .settings-card {
+    padding: 24px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .settings-page {
+    padding: 22px 15px;
   }
 
   .settings-header {
     align-items: flex-start;
     flex-direction: column;
+    gap: 15px;
+  }
+
+  .settings-header h1 {
+    font-size: 25px;
+  }
+
+  .settings-card {
+    padding: 20px 17px;
+    margin-bottom: 16px;
   }
 
   .settings-form,
   .settings-info-grid {
     grid-template-columns: 1fr;
+    gap: 17px;
   }
 
-  .settings-card {
-    padding: 18px;
+  .settings-section-heading {
+    margin-bottom: 20px;
   }
 
   .settings-security-box {
     align-items: flex-start;
     flex-wrap: wrap;
   }
-}
 
-@media (max-width: 420px) {
-  .settings-page {
-    padding: 14px;
+  .settings-security-content {
+    flex-basis: calc(100% - 65px);
   }
 
   .settings-coming-soon {
-    margin-left: 57px;
+    margin-left: 60px;
+  }
+
+  .settings-label {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .settings-page {
+    padding: 17px 11px;
+  }
+
+  .settings-card {
+    padding: 17px 13px;
+  }
+
+  .settings-header h1 {
+    font-size: 23px;
+  }
+
+  .settings-toggle-row {
+    gap: 10px;
+  }
+
+  .settings-toggle-row small {
+    max-width: 220px;
   }
 }

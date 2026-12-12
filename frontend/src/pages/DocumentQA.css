@@ -1,0 +1,505 @@
+/* =========================================
+   DOCUMENT Q&A PAGE
+========================================= */
+
+.document-qa-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 34px 38px;
+  background: #f8f7fc;
+  color: #292538;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.document-qa-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.document-qa-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 29px;
+}
+
+.document-qa-breadcrumb {
+  display: block;
+  font-size: 13px;
+  color: #91899f;
+  margin-bottom: 10px;
+}
+
+.document-qa-header h1 {
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  color: #292538;
+  margin: 0;
+}
+
+.document-qa-header p {
+  margin: 9px 0 0;
+  color: #898397;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.document-qa-header-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  display: grid;
+  place-items: center;
+  background: #eee8fa;
+  border-radius: 17px;
+  color: #8865c7;
+}
+
+/* =========================================
+   TEAM AND CHAT CARDS
+========================================= */
+
+.document-qa-team-card,
+.document-qa-chat-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #eeeaf3;
+  border-radius: 16px;
+  padding: 25px 27px;
+  margin-bottom: 23px;
+  box-shadow: 0 4px 16px rgba(50, 35, 80, 0.035);
+}
+
+.document-qa-section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.document-qa-section-title > svg {
+  flex-shrink: 0;
+  color: #8865c7;
+}
+
+.document-qa-section-title h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #302a3c;
+  margin: 0 0 5px;
+}
+
+.document-qa-section-title p {
+  font-size: 13px;
+  color: #91899f;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =========================================
+   TEAM SELECT
+========================================= */
+
+.document-qa-team-select {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #e6e1ed;
+  border-radius: 9px;
+  background: #fdfcff;
+  color: #393345;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.document-qa-team-select:focus,
+.document-qa-form textarea:focus {
+  border-color: #a58acb;
+  box-shadow: 0 0 0 3px rgba(136, 101, 199, 0.09);
+}
+
+/* =========================================
+   CHAT WELCOME SECTION
+========================================= */
+
+.document-qa-chat-card {
+  max-width: 1150px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.document-qa-welcome {
+  text-align: center;
+  padding: 24px 15px 31px;
+}
+
+.document-qa-bot-icon {
+  width: 59px;
+  height: 59px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #eee8fa;
+  color: #8865c7;
+}
+
+.document-qa-welcome h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #302a3c;
+  margin: 0 0 10px;
+}
+
+.document-qa-welcome p {
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: #898397;
+  font-size: 14px;
+}
+
+/* =========================================
+   QUESTION FORM
+========================================= */
+
+.document-qa-form {
+  width: 100%;
+}
+
+.document-qa-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 125px;
+  resize: vertical;
+  padding: 16px 17px;
+  border: 1px solid #e6e1ed;
+  border-radius: 11px;
+  outline: none;
+  font-size: 14px;
+  line-height: 1.7;
+  font-family: inherit;
+  color: #393345;
+  background: #fdfcff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.document-qa-form textarea::placeholder {
+  color: #aaa3b5;
+}
+
+.document-qa-form textarea:disabled {
+  background: #f5f3f8;
+  cursor: not-allowed;
+}
+
+.document-qa-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.document-qa-form-footer span {
+  color: #9992a4;
+  font-size: 12px;
+}
+
+.document-qa-form-footer button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 23px;
+  border: none;
+  border-radius: 9px;
+  background: #8060b8;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.document-qa-form-footer button:hover:not(:disabled) {
+  background: #6d4ca8;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 13px rgba(109, 76, 168, 0.17);
+}
+
+.document-qa-form-footer button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   AI ANSWER
+========================================= */
+
+.document-qa-answer,
+.document-qa-sources {
+  width: 100%;
+  margin-top: 25px;
+  padding: 23px;
+  border: 1px solid #eeeaf3;
+  border-radius: 12px;
+  background: #fcfaff;
+}
+
+.document-qa-answer-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+  color: #8865c7;
+}
+
+.document-qa-answer-heading h3 {
+  margin: 0;
+  color: #302a3c;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.document-qa-answer > p {
+  margin: 0;
+  line-height: 1.9;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #575166;
+}
+
+/* =========================================
+   REFERENCE SOURCES
+========================================= */
+
+.document-qa-sources {
+  background: #ffffff;
+}
+
+.document-qa-source-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  margin-top: 10px;
+  background: #faf9fc;
+  border: 1px solid #eeeaf3;
+  border-radius: 9px;
+  transition: border-color 0.2s;
+}
+
+.document-qa-source-item:hover {
+  border-color: #d8cbea;
+}
+
+.document-qa-source-item > svg {
+  flex-shrink: 0;
+  color: #8865c7;
+}
+
+.document-qa-source-item strong,
+.document-qa-source-item span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.document-qa-source-item strong {
+  color: #393345;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.document-qa-source-item span {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #91899f;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.document-qa-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px 10px 15px;
+  color: #a58acb;
+  text-align: center;
+}
+
+.document-qa-empty p {
+  margin: 0;
+  color: #9992a4;
+  font-size: 13px;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.document-qa-loading {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+  background: #f7f3fc;
+  color: #7654ad;
+  font-size: 14px;
+}
+
+.document-qa-spinner {
+  animation: documentQaSpin 1s linear infinite;
+}
+
+@keyframes documentQaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.document-qa-error {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #f0cccc;
+  border-radius: 9px;
+  background: #fff4f4;
+  color: #b64c3e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .document-qa-page {
+    padding: 29px 25px;
+  }
+
+  .document-qa-chat-card {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .document-qa-page {
+    padding: 22px 16px;
+  }
+
+  .document-qa-header {
+    margin-bottom: 23px;
+  }
+
+  .document-qa-header h1 {
+    font-size: 24px;
+  }
+
+  .document-qa-header-icon {
+    width: 47px;
+    height: 47px;
+    min-width: 47px;
+  }
+
+  .document-qa-team-card,
+  .document-qa-chat-card {
+    padding: 19px;
+    margin-bottom: 18px;
+  }
+
+  .document-qa-section-title h2 {
+    font-size: 16px;
+  }
+
+  .document-qa-welcome {
+    padding: 18px 5px 25px;
+  }
+
+  .document-qa-welcome h2 {
+    font-size: 20px;
+  }
+
+  .document-qa-form-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .document-qa-form-footer button {
+    width: 100%;
+  }
+
+  .document-qa-answer,
+  .document-qa-sources {
+    padding: 17px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .document-qa-page {
+    padding: 19px 13px;
+  }
+
+  .document-qa-header h1 {
+    font-size: 22px;
+  }
+
+  .document-qa-header p {
+    font-size: 13px;
+  }
+
+  .document-qa-team-card,
+  .document-qa-chat-card {
+    padding: 15px;
+    border-radius: 13px;
+  }
+
+  .document-qa-form textarea {
+    min-height: 110px;
+    font-size: 13px;
+  }
+
+  .document-qa-source-item {
+    padding: 11px;
+  }
+}

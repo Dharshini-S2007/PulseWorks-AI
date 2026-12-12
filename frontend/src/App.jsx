@@ -23,6 +23,9 @@ import AIAssistant from "./pages/AIAssistant";
 import Projects from "./pages/Projects";
 import SystemBanner from "./components/SystemBanner";
 import ActivityFeed from "./pages/ActivityFeed";
+import DocumentManagement from "./pages/DocumentManagement";
+import DocumentQA from "./pages/DocumentQA";
+
 // Socket connection manager
 function SocketManager() {
   const location = useLocation();
@@ -38,16 +41,13 @@ function SocketManager() {
       return;
     }
 
-    // Connect only once
     if (!socket.connected) {
       socket.connect();
     }
 
-    // Receive real-time notifications
     const handleNotification = (notification) => {
       console.log("New notification received:", notification);
 
-      // Make notification available to other components
       window.dispatchEvent(
         new CustomEvent("newNotification", {
           detail: notification
@@ -61,12 +61,10 @@ function SocketManager() {
     return () => {
       socket.off("newNotification", handleNotification);
     };
-
   }, [location.pathname]);
 
   return null;
 }
-
 
 // Protected Route
 function ProtectedRoute({ children, allowedRoles }) {
@@ -86,20 +84,20 @@ function ProtectedRoute({ children, allowedRoles }) {
     return <Navigate to="/employee-dashboard" replace />;
   }
 
-  return children;
+  return (
+    <>
+      <SystemBanner />
+      {children}
+    </>
+  );
 }
-
 
 function App() {
   return (
     <BrowserRouter>
-
       <SocketManager />
 
-      <SystemBanner />
-
       <Routes>
-
         <Route path="/" element={<Landing />} />
 
         <Route path="/login" element={<Login />} />
@@ -154,7 +152,7 @@ function App() {
           }
         />
 
-        {/* Employee Management - Admin only */}
+        {/* Employee Management */}
         <Route
           path="/employees"
           element={
@@ -164,7 +162,7 @@ function App() {
           }
         />
 
-        {/* Team Management - Admin only */}
+        {/* Team Management */}
         <Route
           path="/teams"
           element={
@@ -203,17 +201,36 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* Document Management */}
+        <Route
+          path="/documents"
+          element={
+            <ProtectedRoute allowedRoles={["admin", "manager", "employee"]}>
+              <DocumentManagement />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Document Q&A */}
+        <Route
+          path="/document-qa"
+          element={
+            <ProtectedRoute allowedRoles={["admin", "manager", "employee"]}>
+              <DocumentQA />
+            </ProtectedRoute>
+          }
+        />
+
         {/* Activity Feed */}
-<Route
-  path="/activity-feed"
-  element={
-    <ProtectedRoute
-      allowedRoles={["admin", "manager", "employee"]}
-    >
-      <ActivityFeed />
-    </ProtectedRoute>
-  }
-/>
+        <Route
+          path="/activity-feed"
+          element={
+            <ProtectedRoute allowedRoles={["admin", "manager", "employee"]}>
+              <ActivityFeed />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/signup"
@@ -224,9 +241,7 @@ function App() {
           path="*"
           element={<Navigate to="/" replace />}
         />
-
       </Routes>
-
     </BrowserRouter>
   );
 }

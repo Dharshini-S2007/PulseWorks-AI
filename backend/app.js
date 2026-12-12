@@ -113,7 +113,8 @@ const teamRoutes = require("./routes/teamRoutes");
 const projectRoutes = require("./routes/projectRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const activityRoutes = require("./routes/activityRoutes");
-
+const documentRoutes = require("./routes/documentRoutes");
+const documentQARoutes = require("./routes/documentQARoutes");
 // ==========================================
 // API ROUTES
 // ==========================================
@@ -126,7 +127,8 @@ app.use("/api/teams", teamRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/activities", activityRoutes);
-
+app.use("/api/documents", documentRoutes);
+app.use("/api/document-qa", documentQARoutes);
 // ==========================================
 // GLOBAL ERROR LOGGER
 // ==========================================
